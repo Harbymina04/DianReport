@@ -1,0 +1,108 @@
+{
+  "xsappname": "DianReport",
+  "tenant-mode": "dedicated",
+  "description": "Seguridad para aplicación Medios Magnéticos DIAN",
+  "oauth2-configuration": {
+    "credential-types": ["binding-secret", "x509"]
+  },
+
+  "scopes": [
+    {
+      "name":        "$XSAPPNAME.dian.config.read",
+      "description": "Leer parametrización DIAN"
+    },
+    {
+      "name":        "$XSAPPNAME.dian.config.write",
+      "description": "Crear y modificar parametrización DIAN"
+    },
+    {
+      "name":        "$XSAPPNAME.dian.run.execute",
+      "description": "Crear y ejecutar corridas"
+    },
+    {
+      "name":        "$XSAPPNAME.dian.run.read",
+      "description": "Leer corridas y su estado"
+    },
+    {
+      "name":        "$XSAPPNAME.dian.export.read",
+      "description": "Descargar archivos XLSX y XML"
+    },
+    {
+      "name":        "$XSAPPNAME.dian.log.read",
+      "description": "Leer logs técnicos y trazabilidad"
+    }
+  ],
+
+  "attributes": [],
+
+  "role-templates": [
+    {
+      "name":        "DIAN_ADMIN",
+      "description": "Administrador DIAN — parametrización completa",
+      "scope-references": [
+        "$XSAPPNAME.dian.config.read",
+        "$XSAPPNAME.dian.config.write",
+        "$XSAPPNAME.dian.run.read",
+        "$XSAPPNAME.dian.log.read"
+      ]
+    },
+    {
+      "name":        "DIAN_ACCOUNTANT",
+      "description": "Contador — ejecuta corridas y exporta",
+      "scope-references": [
+        "$XSAPPNAME.dian.config.read",
+        "$XSAPPNAME.dian.run.execute",
+        "$XSAPPNAME.dian.run.read",
+        "$XSAPPNAME.dian.export.read"
+      ]
+    },
+    {
+      "name":        "DIAN_AUDITOR",
+      "description": "Auditor — solo lectura y trazabilidad",
+      "scope-references": [
+        "$XSAPPNAME.dian.run.read",
+        "$XSAPPNAME.dian.export.read",
+        "$XSAPPNAME.dian.log.read"
+      ]
+    },
+    {
+      "name":        "DIAN_SUPPORT",
+      "description": "Soporte técnico — logs y monitoreo",
+      "scope-references": [
+        "$XSAPPNAME.dian.run.read",
+        "$XSAPPNAME.dian.log.read"
+      ]
+    }
+  ],
+
+  "role-collections": [
+    {
+      "name":        "DianReport_Admin",
+      "description": "Colección: Administrador DIAN",
+      "role-template-references": [
+        "$XSAPPNAME.DIAN_ADMIN"
+      ]
+    },
+    {
+      "name":        "DianReport_Accountant",
+      "description": "Colección: Contador DIAN",
+      "role-template-references": [
+        "$XSAPPNAME.DIAN_ACCOUNTANT"
+      ]
+    },
+    {
+      "name":        "DianReport_Auditor",
+      "description": "Colección: Auditor DIAN",
+      "role-template-references": [
+        "$XSAPPNAME.DIAN_AUDITOR"
+      ]
+    },
+    {
+      "name":        "DianReport_Support",
+      "description": "Colección: Soporte Técnico",
+      "role-template-references": [
+        "$XSAPPNAME.DIAN_SUPPORT"
+      ]
+    }
+  ]
+}

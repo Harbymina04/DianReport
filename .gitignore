@@ -1,0 +1,61 @@
+# CAP DianReport
+_out
+*.db
+*.sqlite
+connection.properties
+default-*.json
+.cdsrc-private.json
+gen/
+node_modules/
+target/
+
+# Web IDE, App Studio
+.che/
+.gen/
+
+# MTA
+*_mta_build_tmp
+*.mtar
+mta_archives/
+
+# Other
+.DS_Store
+*.orig
+*.log
+*.iml
+*.flattened-pom.xml
+
+# IDEs
+# .vscode
+# .idea
+
+# @cap-js/cds-typer
+@cds-models
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# BTP / CF
+*.mtar
+manifest.yml.bak
+
+# Dev DB
+db/*.db
+db/*.sqlite
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Jest
+jest.config.js.bak
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# External generated (cds import)
+external/*.csn

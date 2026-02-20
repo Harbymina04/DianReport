@@ -1,0 +1,28 @@
+{
+  "requires": {
+    "S4_PRIVATE_DIAN": {
+      "kind":  "odata-v2",
+      "model": "external/API_JOURNALENTRYITEMBASIC",
+      "credentials": { "destination": "S4_PRIVATE_DIAN" }
+    },
+    "S4_BP": {
+      "kind":  "odata-v2",
+      "model": "external/API_BUSINESS_PARTNER",
+      "credentials": { "destination": "S4_BP" }
+    }
+  },
+  "[development]": {
+    "requires": {
+      "S4_PRIVATE_DIAN": {
+        "kind":  "odata-v2",
+        "model": "external/API_JOURNALENTRYITEMBASIC",
+        "credentials": { "url": "http://localhost:4005" }
+      },
+      "S4_BP": {
+        "kind":  "odata-v2",
+        "model": "external/API_BUSINESS_PARTNER",
+        "credentials": { "url": "http://localhost:4005" }
+      }
+    }
+  }
+}

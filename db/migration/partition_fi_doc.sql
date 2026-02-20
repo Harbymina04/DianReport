@@ -1,0 +1,3 @@
+-- migration/partition_fi_doc.sql
+ALTER TABLE DIAN_STG_FI_DOC
+PARTITION BY HASH(BUKRS, GJAHR) PARTITIONS 8;

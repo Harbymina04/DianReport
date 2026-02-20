@@ -1,0 +1,1812 @@
+{
+ "meta": {
+  "creator": "cds-dk 9.6.1"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "API_JOURNALENTRYITEMBASIC_SRV": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true",
+   "@sap.message.scope.supported": "true",
+   "@sap.supported.formats": "atom json xlsx"
+  },
+  "API_JOURNALENTRYITEMBASIC_SRV.A_CompanyCode": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Company Code Data",
+   "elements": {
+    "CompanyCode": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Company Code",
+     "notNull": true
+    },
+    "CompanyCodeName": {
+     "type": "cds.String",
+     "length": 25,
+     "@sap.label": "Company Name",
+     "@sap.quickinfo": "Name of Company Code or Company"
+    },
+    "CityName": {
+     "type": "cds.String",
+     "length": 25,
+     "@sap.label": "City"
+    },
+    "Country": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Country/Region Key"
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Currency",
+     "@sap.quickinfo": "Currency Key",
+     "@sap.semantics": "currency-code"
+    },
+    "Language": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Language Key"
+    },
+    "ChartOfAccounts": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Chart of Accounts"
+    },
+    "FiscalYearVariant": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Fiscal Year Variant"
+    },
+    "Company": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Company"
+    },
+    "CreditControlArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Credit Control Area"
+    },
+    "CountryChartOfAccounts": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Alternative COA",
+     "@sap.quickinfo": "Alternative Chart of Accounts"
+    },
+    "FinancialManagementArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "FM Area",
+     "@sap.quickinfo": "Financial Management Area"
+    },
+    "AddressID": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Address"
+    },
+    "TaxableEntity": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Taxes on Sls/Purc.",
+     "@sap.quickinfo": "Taxes on Sales/Purchases Group"
+    },
+    "VATRegistration": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VAT Registration No.",
+     "@sap.quickinfo": "VAT Registration Number"
+    },
+    "ExtendedWhldgTaxIsActive": {
+     "type": "cds.Boolean",
+     "@sap.label": "Ext. Withholding Tax",
+     "@sap.quickinfo": "Indicator: Extended Withholding Tax Active"
+    },
+    "ControllingArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Controlling Area"
+    },
+    "FieldStatusVariant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Field Status Variant"
+    },
+    "NonTaxableTransactionTaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Output Tax Code",
+     "@sap.quickinfo": "Output Tax Code for Non-Taxable Transactions"
+    },
+    "DocDateIsUsedForTaxDetn": {
+     "type": "cds.Boolean",
+     "@sap.label": "Tax Determ.with Doc.Date",
+     "@sap.quickinfo": "Indicator: Document Date As the Basis for Tax Determination"
+    },
+    "TaxRptgDateIsActive": {
+     "type": "cds.Boolean",
+     "@sap.label": "Tax Date",
+     "@sap.quickinfo": "Tax Reporting Date Active in Documents"
+    }
+   }
+  },
+  "API_JOURNALENTRYITEMBASIC_SRV.A_CostCenter": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Cost Center Data",
+   "elements": {
+    "ControllingArea": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Controlling Area",
+     "notNull": true
+    },
+    "CostCenter": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Cost Center",
+     "notNull": true
+    },
+    "ValidityEndDate": {
+     "key": true,
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Valid To",
+     "@sap.quickinfo": "Valid To Date",
+     "notNull": true
+    },
+    "ValidityStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Valid From",
+     "@sap.quickinfo": "Valid-From Date"
+    },
+    "CompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Company Code"
+    },
+    "BusinessArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Business Area"
+    },
+    "CostCtrResponsiblePersonName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Person Responsible"
+    },
+    "CostCtrResponsibleUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "User Responsible"
+    },
+    "CostCenterCurrency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Currency",
+     "@sap.quickinfo": "Currency Key",
+     "@sap.semantics": "currency-code"
+    },
+    "ProfitCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profit Center"
+    },
+    "Department": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Department"
+    },
+    "CostingSheet": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Costing Sheet"
+    },
+    "FunctionalArea": {
+     "type": "cds.String",
+     "length": 16,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Functional Area"
+    },
+    "Country": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Country/Region Key"
+    },
+    "Region": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Region",
+     "@sap.quickinfo": "Region (State, Province, County)"
+    },
+    "CityName": {
+     "type": "cds.String",
+     "length": 35,
+     "@sap.label": "City"
+    },
+    "CostCenterStandardHierArea": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Hierarchy Area",
+     "@sap.quickinfo": "Standard Hierarchy Area"
+    },
+    "CostCenterCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Cost Center Category"
+    },
+    "IsBlkdForPrimaryCostsPosting": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Actual primary costs",
+     "@sap.quickinfo": "Lock Indicator for Actual Primary Postings"
+    },
+    "IsBlkdForSecondaryCostsPosting": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Actl Sec. Costs",
+     "@sap.quickinfo": "Lock Indicator for Actual Secondary Costs"
+    },
+    "IsBlockedForRevenuePosting": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Actual Revenues",
+     "@sap.quickinfo": "Lock Indicator for Actual Revenue Postings"
+    },
+    "IsBlockedForCommitmentPosting": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Commitment Update",
+     "@sap.quickinfo": "Lock Indicator for Commitment Update"
+    },
+    "IsBlockedForPlanPrimaryCosts": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plan primary costs",
+     "@sap.quickinfo": "Lock Indicator for Plan Primary Costs"
+    },
+    "IsBlockedForPlanSecondaryCosts": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Lock Plan Sec Costs",
+     "@sap.quickinfo": "Lock Indicator for Plan Secondary Costs"
+    },
+    "IsBlockedForPlanRevenues": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Lock Planning Revn",
+     "@sap.quickinfo": "Lock Indicator for Planning Revenues"
+    },
+    "ConsumptionQtyIsRecorded": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Record Quantity",
+     "@sap.quickinfo": "Indicator for Recording Consumption Quantities"
+    },
+    "Language": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Language Key"
+    },
+    "CostCenterCreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Created By",
+     "@sap.quickinfo": "Entered By"
+    },
+    "CostCenterCreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Entered On"
+    }
+   }
+  },
+  "API_JOURNALENTRYITEMBASIC_SRV.A_GLAccountInChartOfAccounts": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "General Ledger Account in Chart of Accounts Data",
+   "elements": {
+    "ChartOfAccounts": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Chart of Accounts",
+     "notNull": true
+    },
+    "GLAccount": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "G/L Account",
+     "@sap.quickinfo": "G/L Account Number",
+     "notNull": true
+    },
+    "IsBalanceSheetAccount": {
+     "type": "cds.Boolean",
+     "@sap.label": "Balance Sheet Acct",
+     "@sap.quickinfo": "Is Balance Sheet Account"
+    },
+    "GLAccountGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Account Group",
+     "@sap.quickinfo": "G/L Account Group"
+    },
+    "CorporateGroupAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Group Account Number"
+    },
+    "ProfitLossAccountType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "P&L state. acct",
+     "@sap.quickinfo": "P&L statement account type"
+    },
+    "SampleGLAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sample Account",
+     "@sap.quickinfo": "Number of the Sample Account"
+    },
+    "AccountIsMarkedForDeletion": {
+     "type": "cds.Boolean",
+     "@sap.label": "Deletion Flag",
+     "@sap.quickinfo": "Indicator: Account Marked for Deletion?"
+    },
+    "AccountIsBlockedForCreation": {
+     "type": "cds.Boolean",
+     "@sap.label": "Creation Block",
+     "@sap.quickinfo": "Indicator: Account Is Blocked for Creation ?"
+    },
+    "AccountIsBlockedForPosting": {
+     "type": "cds.Boolean",
+     "@sap.label": "Posting Block",
+     "@sap.quickinfo": "Indicator: Is Account Blocked for Posting?"
+    },
+    "AccountIsBlockedForPlanning": {
+     "type": "cds.Boolean",
+     "@sap.label": "Planning Block",
+     "@sap.quickinfo": "Indicator: Account Blocked for Planning ?"
+    },
+    "PartnerCompany": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Trading Partner No.",
+     "@sap.quickinfo": "Company ID of Trading Partner"
+    },
+    "FunctionalArea": {
+     "type": "cds.String",
+     "length": 16,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Functional Area"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Created On",
+     "@sap.quickinfo": "Record Created On"
+    },
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Created by",
+     "@sap.quickinfo": "Name of Person who Created the Object"
+    },
+    "LastChangeDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "Time Stamp",
+     "@sap.quickinfo": "UTC Time Stamp in Short Form (YYYYMMDDhhmmss)"
+    },
+    "GLAccountType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "G/L Account Type",
+     "@sap.quickinfo": "Type of a General Ledger Account"
+    },
+    "GLAccountExternal": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "G/L Acct External ID",
+     "@sap.quickinfo": "G/L Account Number"
+    },
+    "IsProfitLossAccount": {
+     "type": "cds.Boolean",
+     "@sap.label": "Balance sheet acct",
+     "@sap.quickinfo": "Indicator: Account is a balance sheet account?"
+    }
+   }
+  },
+  "API_JOURNALENTRYITEMBASIC_SRV.A_JournalEntryItemBasic": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.semantics": "aggregate",
+   "@sap.label": "Journal Entry Item Basic Data",
+   "elements": {
+    "ID": {
+     "key": true,
+     "type": "cds.String",
+     "@sap.sortable": "false",
+     "@sap.filterable": "false",
+     "notNull": true
+    },
+    "Ledger": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "LedgerName",
+     "@sap.label": "Ledger",
+     "@sap.quickinfo": "Ledger in General Ledger Accounting"
+    },
+    "LedgerName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.label": "Ledger Name"
+    },
+    "SourceLedger": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Source Ledger"
+    },
+    "LedgerFiscalYear": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Fiscal Year of Ledger"
+    },
+    "ControllingArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "ControllingAreaName",
+     "@sap.label": "Controlling Area"
+    },
+    "ControllingAreaName": {
+     "type": "cds.String",
+     "length": 25,
+     "@sap.label": "Ctrlg Area Name",
+     "@sap.quickinfo": "Controlling Area Name"
+    },
+    "CompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "CompanyCodeName",
+     "@sap.label": "Company Code"
+    },
+    "CompanyCodeName": {
+     "type": "cds.String",
+     "length": 25,
+     "@sap.label": "Company Code Name"
+    },
+    "GLAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "GLAccountName",
+     "@sap.label": "G/L Account"
+    },
+    "GLAccountName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.label": "G/L Account Name"
+    },
+    "FinancialTransactionType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Financial Transaction Type"
+    },
+    "BusinessTransactionCategory": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Business Transaction Category"
+    },
+    "BusinessTransactionType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Business Transaction Type"
+    },
+    "SourceReferenceDocumentType": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Source Reference Document Type"
+    },
+    "JrnlEntryItemObsoleteReason": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Obsolete Reason",
+     "@sap.quickinfo": "Journal Entry Item Obsolete Reason"
+    },
+    "CostCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "CostCenterName",
+     "@sap.label": "Cost Center"
+    },
+    "CostCenterName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Cost Center Name"
+    },
+    "ProfitCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "ProfitCenterName",
+     "@sap.label": "Profit Center"
+    },
+    "ProfitCenterName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Profit Center Name",
+     "@sap.quickinfo": "Description of Profit Center"
+    },
+    "FunctionalArea": {
+     "type": "cds.String",
+     "length": 16,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "FunctionalAreaName",
+     "@sap.label": "Functional Area"
+    },
+    "FunctionalAreaName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Functional Area Name"
+    },
+    "BusinessArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "BusinessAreaName",
+     "@sap.label": "Business Area"
+    },
+    "BusinessAreaName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Business Area Name"
+    },
+    "Segment": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SegmentName",
+     "@sap.label": "Segment",
+     "@sap.quickinfo": "Segment for Segmental Reporting"
+    },
+    "SegmentName": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.label": "Segment Name"
+    },
+    "PartnerCostCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerCostCenterName",
+     "@sap.label": "Partner Cost Center"
+    },
+    "PartnerCostCenterName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "PCostCName",
+     "@sap.quickinfo": "Partner Cost Center Name"
+    },
+    "PartnerProfitCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerProfitCenterName",
+     "@sap.label": "Partner Profit Center"
+    },
+    "PartnerProfitCenterName": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Part Profit Ctr Name",
+     "@sap.quickinfo": "Partner Profit Center Name"
+    },
+    "PartnerFunctionalArea": {
+     "type": "cds.String",
+     "length": 16,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerFunctionalAreaName",
+     "@sap.label": "Partner Func. Area",
+     "@sap.quickinfo": "Partner Functional Area"
+    },
+    "PartnerFunctionalAreaName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Part Func Area Name",
+     "@sap.quickinfo": "Partner Functional Area Name"
+    },
+    "PartnerBusinessArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerBusinessAreaName",
+     "@sap.label": "Partner Bus. Area",
+     "@sap.quickinfo": "Partner Business Area"
+    },
+    "PartnerBusinessAreaName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Part Bus Area Name",
+     "@sap.quickinfo": "Partner Business Area Name"
+    },
+    "PartnerCompany": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerCompanyName",
+     "@sap.label": "Trading Partner",
+     "@sap.quickinfo": "Company ID of Trading Partner"
+    },
+    "PartnerCompanyName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.label": "Company Name"
+    },
+    "PartnerSegment": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerSegmentName",
+     "@sap.label": "Partner Segment",
+     "@sap.quickinfo": "Partner Segment for Segmental Reporting"
+    },
+    "PartnerSegmentName": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Partner Segment Name"
+    },
+    "TransactionCurrency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Transaction Currency",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInTransactionCurrency": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "TransactionCurrency",
+     "@sap.label": "Amount in Transaction Currency",
+     "@sap.filterable": "false"
+    },
+    "CompanyCodeCurrency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Company Code Currency",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInCompanyCodeCurrency": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "CompanyCodeCurrency",
+     "@sap.label": "Amount in Company Code Currency",
+     "@sap.filterable": "false"
+    },
+    "GlobalCurrency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Global Currency",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInGlobalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "GlobalCurrency",
+     "@sap.label": "Amount in Global Currency",
+     "@sap.filterable": "false"
+    },
+    "FixedAmountInGlobalCrcy": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "GlobalCurrency",
+     "@sap.label": "Fixed Amount in Global Currency",
+     "@sap.filterable": "false"
+    },
+    "FunctionalCurrency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Functional Currency",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInFunctionalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "FunctionalCurrency",
+     "@sap.label": "Amount in Functional Currency",
+     "@sap.filterable": "false"
+    },
+    "ControllingObjectCurrency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "CO Object Currency",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInObjectCurrency": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "ControllingObjectCurrency",
+     "@sap.label": "Amount in Object Currency",
+     "@sap.filterable": "false"
+    },
+    "CostSourceUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.label": "Cost Source Unit",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "ValuationQuantity": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "CostSourceUnit",
+     "@sap.label": "Valuation Quantity",
+     "@sap.filterable": "false"
+    },
+    "ValuationFixedQuantity": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "CostSourceUnit",
+     "@sap.label": "Valuation Fixed Quantity",
+     "@sap.filterable": "false"
+    },
+    "ReferenceQuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.label": "Reference Qty UoM",
+     "@sap.quickinfo": "Unit of Measure for Reference Quantity",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "ReferenceQuantity": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "ReferenceQuantityUnit",
+     "@sap.label": "Reference quantity",
+     "@sap.filterable": "false"
+    },
+    "FreeDefinedCurrency1": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Freely Defined Currency 1",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInFreeDefinedCurrency1": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "FreeDefinedCurrency1",
+     "@sap.label": "Amount in Freely Defined Currency 1",
+     "@sap.filterable": "false"
+    },
+    "FreeDefinedCurrency2": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Freely Defined Currency 2",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInFreeDefinedCurrency2": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "FreeDefinedCurrency2",
+     "@sap.label": "Amount in Freely Defined Currency 2",
+     "@sap.filterable": "false"
+    },
+    "FreeDefinedCurrency3": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Freely Defined Currency 3",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInFreeDefinedCurrency3": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "FreeDefinedCurrency3",
+     "@sap.label": "Amount in Freely Defined Currency 3",
+     "@sap.filterable": "false"
+    },
+    "FreeDefinedCurrency4": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Freely Defined Currency 4",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInFreeDefinedCurrency4": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "FreeDefinedCurrency4",
+     "@sap.label": "Amount in Freely Defined Currency 4",
+     "@sap.filterable": "false"
+    },
+    "FreeDefinedCurrency5": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Freely Defined Currency 5",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInFreeDefinedCurrency5": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "FreeDefinedCurrency5",
+     "@sap.label": "Amount in Freely Defined Currency 5",
+     "@sap.filterable": "false"
+    },
+    "FreeDefinedCurrency6": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Freely Defined Currency 6",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInFreeDefinedCurrency6": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "FreeDefinedCurrency6",
+     "@sap.label": "Amount in Freely Defined Currency 6",
+     "@sap.filterable": "false"
+    },
+    "FreeDefinedCurrency7": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Freely Defined Currency 7",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInFreeDefinedCurrency7": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "FreeDefinedCurrency7",
+     "@sap.label": "Amount in Freely Defined Currency 7",
+     "@sap.filterable": "false"
+    },
+    "FreeDefinedCurrency8": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Freely Defined Currency 8",
+     "@sap.semantics": "currency-code"
+    },
+    "AmountInFreeDefinedCurrency8": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "FreeDefinedCurrency8",
+     "@sap.label": "Amount in Freely Defined Currency 8",
+     "@sap.filterable": "false"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.label": "Base Unit of Measure",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "Quantity": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Quantity",
+     "@sap.filterable": "false"
+    },
+    "AdditionalQuantity1Unit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.label": "Additional Quantity 1 Unit",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "AdditionalQuantity1": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "AdditionalQuantity1Unit",
+     "@sap.label": "Additional Quantity 1",
+     "@sap.filterable": "false"
+    },
+    "AdditionalQuantity2Unit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.label": "Additional Quantity 2 Unit",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "AdditionalQuantity2": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "AdditionalQuantity2Unit",
+     "@sap.label": "Additional Quantity 2",
+     "@sap.filterable": "false"
+    },
+    "AdditionalQuantity3Unit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.label": "Additional Quantity 3 Unit",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "AdditionalQuantity3": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.unit": "AdditionalQuantity3Unit",
+     "@sap.label": "Additional Quantity 3",
+     "@sap.filterable": "false"
+    },
+    "AccountingDocumentCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Journal Entry Category"
+    },
+    "FiscalPeriod": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Fiscal Period"
+    },
+    "FiscalYearVariant": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Fiscal Year Variant"
+    },
+    "FiscalYearPeriod": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Fiscal Year Period"
+    },
+    "ChartOfAccounts": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Chart of Accounts"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PlantName",
+     "@sap.label": "Plant"
+    },
+    "PlantName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.label": "Plant Name"
+    },
+    "Customer": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "CustomerName",
+     "@sap.label": "Customer",
+     "@sap.quickinfo": "Customer Number"
+    },
+    "CustomerName": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Name of Customer"
+    },
+    "ControllingDebitCreditCode": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Controlling Debit Credit Code"
+    },
+    "ProjectExternalID": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Project External ID"
+    },
+    "Project": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "ProjectDescription",
+     "@sap.label": "Project"
+    },
+    "ProjectDescription": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Project Description"
+    },
+    "WBSElementExternalID": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "WBS Element External ID"
+    },
+    "WBSElement": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "WBSElementDescription",
+     "@sap.label": "WBS Element"
+    },
+    "WBSElementDescription": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "WBS Element Name",
+     "@sap.quickinfo": "Work Breakdown Structure Element Name"
+    },
+    "PartnerCompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerCompanyCodeName",
+     "@sap.label": "Partner Company Code"
+    },
+    "PartnerCompanyCodeName": {
+     "type": "cds.String",
+     "length": 25,
+     "@sap.label": "Partner Company Code Name"
+    },
+    "CostCtrActivityType": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "CostCtrActivityTypeName",
+     "@sap.label": "Activity Type"
+    },
+    "CostCtrActivityTypeName": {
+     "type": "cds.String",
+     "length": 60,
+     "@sap.label": "Activity Type Name"
+    },
+    "OrderID": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Order ID"
+    },
+    "PartnerOrder": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Partner Order"
+    },
+    "PartnerCostCtrActivityType": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerCostCtrActivityTypeName",
+     "@sap.label": "Partner Cost Center Activity Type"
+    },
+    "PartnerCostCtrActivityTypeName": {
+     "type": "cds.String",
+     "length": 60,
+     "@sap.label": "Part Act Type Name",
+     "@sap.quickinfo": "Partner Activity Type Name"
+    },
+    "PartnerProject": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerProjectDescription",
+     "@sap.label": "Partner Project"
+    },
+    "PartnerProjectDescription": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Part Proj Descript",
+     "@sap.quickinfo": "Partner Project Description (1st text line)"
+    },
+    "PartnerWBSElement": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "PartnerWBSElementDescription",
+     "@sap.label": "Partner WBS Element"
+    },
+    "PartnerWBSElementDescription": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "WBS Descr",
+     "@sap.quickinfo": "Partner WBS Element Description"
+    },
+    "SalesOrganization": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SalesOrganizationName",
+     "@sap.label": "Sales Organization"
+    },
+    "SalesOrganizationName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Sales Org Name",
+     "@sap.quickinfo": "Sales Organization Name"
+    },
+    "DistributionChannel": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "DistributionChannelName",
+     "@sap.label": "Distribution Channel"
+    },
+    "DistributionChannelName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Distrib Channel Name",
+     "@sap.quickinfo": "Distribution Channel Name"
+    },
+    "OrganizationDivision": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "DivisionName",
+     "@sap.label": "Division"
+    },
+    "DivisionName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.label": "Divison Name",
+     "@sap.quickinfo": "Name of Division"
+    },
+    "Product": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "ProductName",
+     "@sap.label": "Product"
+    },
+    "ProductName": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Product Name"
+    },
+    "SoldMaterial": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SoldMaterialName",
+     "@sap.label": "Sold Material"
+    },
+    "SoldMaterialName": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Sold Material Name"
+    },
+    "MaterialGroup": {
+     "type": "cds.String",
+     "length": 9,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "MaterialGroupName",
+     "@sap.label": "Product Sold Group (Deprecated)"
+    },
+    "MaterialGroupName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Product Group Desc.",
+     "@sap.quickinfo": "Product Group Description"
+    },
+    "CustomerGroup": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "CustomerGroupName",
+     "@sap.label": "Customer Group"
+    },
+    "CustomerGroupName": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.label": "Customer Group Name",
+     "@sap.quickinfo": "Name of Customer Group"
+    },
+    "CustomerSupplierCountry": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "CustomerSupplierCountryName",
+     "@sap.label": "Customer or Supplier Country/Region"
+    },
+    "CustomerSupplierCountryName": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.label": "Country/Region Name"
+    },
+    "CustomerSupplierIndustry": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "CustomerSupplierIndustryName",
+     "@sap.label": "Customer Supplier Industry"
+    },
+    "CustomerSupplierIndustryName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Industry Key",
+     "@sap.quickinfo": "Description of the Industry Key"
+    },
+    "SalesDistrict": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SalesDistrictName",
+     "@sap.label": "Sales District"
+    },
+    "SalesDistrictName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "District Name",
+     "@sap.quickinfo": "Name of the District"
+    },
+    "FinancialManagementArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "FM Area",
+     "@sap.quickinfo": "Financial Management Area"
+    },
+    "Fund": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Fund"
+    },
+    "GrantID": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Grant"
+    },
+    "BudgetPeriod": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Budget Period"
+    },
+    "SponsoredProgram": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sponsored Program"
+    },
+    "SponsoredClass": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sponsored Class"
+    },
+    "GteeMBudgetValidityNumber": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Bdgt Validty No.",
+     "@sap.quickinfo": "Budget Validity Number"
+    },
+    "JointVenture": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Joint Venture"
+    },
+    "JointVentureEquityGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Joint Venture Equity Group"
+    },
+    "JointVentureCostRecoveryCode": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Joint Venture Cost Recovery Code"
+    },
+    "JointVentureProductionDate": {
+     "type": "cds.Date",
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "Date",
+     "@sap.label": "Joint Venture Production Date"
+    },
+    "REBusinessEntity": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "RE Business Entity"
+    },
+    "RealEstateBuilding": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Real Estate Building"
+    },
+    "RealEstateProperty": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Real Estate Property"
+    },
+    "RERentalObject": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "RE Rental Object"
+    },
+    "RealEstateContract": {
+     "type": "cds.String",
+     "length": 13,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Real Estate Contract",
+     "@sap.quickinfo": "Real Estate Contract Number"
+    },
+    "REServiceChargeKey": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "RE Service Charge Key"
+    },
+    "RESettlementUnitID": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "RE Settlement Unit"
+    },
+    "SettlementReferenceDate": {
+     "type": "cds.Date",
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "Date",
+     "@sap.label": "Settlement Reference Date"
+    },
+    "to_CompanyCode": {
+     "type": "cds.Association",
+     "target": "API_JOURNALENTRYITEMBASIC_SRV.A_CompanyCode",
+     "keys": []
+    },
+    "to_CurrentCostCenter": {
+     "type": "cds.Association",
+     "target": "API_JOURNALENTRYITEMBASIC_SRV.A_CostCenter",
+     "keys": []
+    },
+    "to_CurrentProfitCenter": {
+     "type": "cds.Association",
+     "target": "API_JOURNALENTRYITEMBASIC_SRV.A_ProfitCenter",
+     "keys": []
+    },
+    "to_GLAccountInChartOfAccounts": {
+     "type": "cds.Association",
+     "target": "API_JOURNALENTRYITEMBASIC_SRV.A_GLAccountInChartOfAccounts",
+     "keys": []
+    }
+   }
+  },
+  "API_JOURNALENTRYITEMBASIC_SRV.A_ProfitCenter": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Profit Center Data",
+   "elements": {
+    "ControllingArea": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Controlling Area",
+     "notNull": true
+    },
+    "ProfitCenter": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profit Center",
+     "notNull": true
+    },
+    "ValidityEndDate": {
+     "key": true,
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Valid To",
+     "@sap.quickinfo": "Valid To Date",
+     "notNull": true
+    },
+    "ProfitCtrResponsiblePersonName": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Person Resp. for PC",
+     "@sap.quickinfo": "Person Responsible for Profit Center"
+    },
+    "CompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Company Code"
+    },
+    "ProfitCtrResponsibleUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "User Responsible",
+     "@sap.quickinfo": "User Responsible for the Profit Center"
+    },
+    "ValidityStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Valid From",
+     "@sap.quickinfo": "Valid-From Date"
+    },
+    "Department": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Department"
+    },
+    "ProfitCenterStandardHierarchy": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Hierarchy Area",
+     "@sap.quickinfo": "Profit center area"
+    },
+    "Segment": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Segment",
+     "@sap.quickinfo": "Segment for Segmental Reporting"
+    },
+    "ProfitCenterIsBlocked": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Lock indicator"
+    },
+    "FormulaPlanningTemplate": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Form. Planning Temp.",
+     "@sap.quickinfo": "Template for Formula Planning in Profit Centers"
+    },
+    "FormOfAddress": {
+     "type": "cds.String",
+     "length": 15,
+     "@sap.label": "Title"
+    },
+    "AddressName": {
+     "type": "cds.String",
+     "length": 35,
+     "@sap.label": "Name"
+    },
+    "AdditionalName": {
+     "type": "cds.String",
+     "length": 35,
+     "@sap.label": "Name 2"
+    },
+    "ProfitCenterAddrName3": {
+     "type": "cds.String",
+     "length": 35,
+     "@sap.label": "Name 3"
+    },
+    "ProfitCenterAddrName4": {
+     "type": "cds.String",
+     "length": 35,
+     "@sap.label": "Name 4"
+    },
+    "StreetAddressName": {
+     "type": "cds.String",
+     "length": 35,
+     "@sap.label": "Street",
+     "@sap.quickinfo": "Street and House Number"
+    },
+    "POBox": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PO Box"
+    },
+    "CityName": {
+     "type": "cds.String",
+     "length": 35,
+     "@sap.label": "City"
+    },
+    "PostalCode": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Postal Code"
+    },
+    "District": {
+     "type": "cds.String",
+     "length": 35,
+     "@sap.label": "District"
+    },
+    "Country": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Country/Region Key"
+    },
+    "Region": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Region",
+     "@sap.quickinfo": "Region (State, Province, County)"
+    },
+    "TaxJurisdiction": {
+     "type": "cds.String",
+     "length": 15,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Tax Jurisdiction"
+    },
+    "Language": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Language Key"
+    },
+    "PhoneNumber1": {
+     "type": "cds.String",
+     "length": 16,
+     "@sap.label": "Telephone 1",
+     "@sap.quickinfo": "First telephone number"
+    },
+    "PhoneNumber2": {
+     "type": "cds.String",
+     "length": 16,
+     "@sap.label": "Telephone 2",
+     "@sap.quickinfo": "Second telephone number"
+    },
+    "TeleboxNumber": {
+     "type": "cds.String",
+     "length": 15,
+     "@sap.label": "Telebox Number"
+    },
+    "TelexNumber": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.label": "Telex Number"
+    },
+    "FaxNumber": {
+     "type": "cds.String",
+     "length": 31,
+     "@sap.label": "Fax Number"
+    },
+    "DataCommunicationPhoneNumber": {
+     "type": "cds.String",
+     "length": 14,
+     "@sap.label": "Data line",
+     "@sap.quickinfo": "Data communication line no."
+    },
+    "ProfitCenterPrinterName": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Printer name",
+     "@sap.quickinfo": "Printer name for profit center"
+    },
+    "ProfitCenterCreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Created By",
+     "@sap.quickinfo": "Entered By"
+    },
+    "ProfitCenterCreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Entered On"
+    }
+   }
+  }
+ }
+}

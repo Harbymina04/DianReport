@@ -1,0 +1,122 @@
+_schema-version: 3.3.0
+ID: DianReport
+version: 1.0.0
+description: "A simple CAP project."
+parameters:
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+modules:
+  - name: DianReport-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: DianReport-auth
+      - name: DianReport-db
+      - name: DianReport-connectivity
+      - name: DianReport-destination
+      - name: DianReport-logging
+      - name: DianReport-auditlog
+      - name: DianReport-job-scheduler
+
+  - name: DianReport-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: DianReport-db
+
+resources:
+  - name: DianReport-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: DianReport-${org}-${space}
+        tenant-mode: dedicated
+        oauth2-configuration:
+          credential-types:
+            - "binding-secret"
+            - "x509"
+
+  - name: DianReport-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: DianReport-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+
+  - name: DianReport-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      config:
+        init_data:
+          instance:
+            existing_destinations_policy: update   # update si ya existe, no falla
+            destinations:
+              # ── Documentos FI ──────────────────────────────
+              - Name:                     S4_PRIVATE_DIAN
+                Description:              S4 FI Journal Entry Items
+                Type:                     HTTP
+                URL:                      https://<s4-host>
+                Authentication:           BasicAuthentication
+                User:                     <RFC_USER>
+                Password:                 <RFC_PASS>
+                ProxyType:                OnPremise
+                CloudConnectorLocationId: <location-id>
+                HTML5.DynamicDestination: true
+                sap.cloud.service:        DianReport
+
+              # ── Business Partner ────────────────────────────
+              - Name:                     S4_BP
+                Description:              S4 Business Partner API
+                Type:                     HTTP
+                URL:                      https://<s4-host>
+                Authentication:           BasicAuthentication
+                User:                     <RFC_USER>
+                Password:                 <RFC_PASS>
+                ProxyType:                OnPremise
+                CloudConnectorLocationId: <location-id>
+                HTML5.DynamicDestination: true
+                sap.cloud.service:        DianReport
+
+  - name: DianReport-logging
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: application-logs
+      service-plan: standard
+
+  - name: DianReport-auditlog
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: auditlog
+      service-plan: premium
+
+  - name: DianReport-job-scheduler
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: jobscheduler
+      service-plan: standard
